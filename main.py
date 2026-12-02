@@ -1,6 +1,7 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import (FastAPI, status, HTTPException)
 
 app = FastAPI()
+
 
 tasks = [
     {"id": 1, "title": "learn FastAPI", "completed": False},
@@ -21,6 +22,22 @@ def health():
     return {
         "status": "ok",
     }
+
+@app.post("/tasks/", status_code = status.HTTP_201_CREATED)
+def create_task(data: dict):
+    title = data.get("title")
+
+    if not title:
+        raise HTTPException(status_code = status.HTTP_400_BAD_REQUEST, detail = "Title is required and cannot be empty")
+
+    task_id = len(tasks) + 1
+    completed = data.get("completed", False)
+
+    task = {"id": task_id, "title": title, "completed": completed}
+    tasks.append(task)
+
+    return task
+
 
 @app.get("/tasks")
 def get_all_tasks():
