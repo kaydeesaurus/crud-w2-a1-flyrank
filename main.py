@@ -50,3 +50,25 @@ def get_task(task_id: int):
         raise HTTPException(status_code=404, detail="Task {task_id} not found")
     return task
 
+@app.put("/tasks/{task_id}")
+def update_task(task_id: int, data: dict):
+    task = next((task for task in tasks if task["id"] == task_id), None)
+    if task is None:
+        raise HTTPException(status_code=404, detail="Task {task_id} not found")
+
+    title = data.get("title")
+    done = data.get("done")
+
+    if title is not None: task["title"] = title
+    if done is not None: task["done"] = done
+
+    return task
+
+@app.delete("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_task(task_id: int):
+    task = next((task for task in tasks if task["id"] == task_id), None)
+    if task is None:
+        raise HTTPException(status_code=404, detail="Task {task_id} not found")
+
+    tasks.remove(task)
+    return
