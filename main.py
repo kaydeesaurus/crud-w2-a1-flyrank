@@ -31,9 +31,9 @@ def create_task(data: dict):
         raise HTTPException(status_code = status.HTTP_400_BAD_REQUEST, detail = "Title is required and cannot be empty")
 
     task_id = len(tasks) + 1
-    completed = data.get("completed", False)
+    completed = data.get("done", False)
 
-    task = {"id": task_id, "title": title, "completed": completed}
+    task = {"id": task_id, "title": title, "done": completed}
     tasks.append(task)
 
     return task
@@ -49,3 +49,4 @@ def get_task(task_id: int):
     if task is None:
         raise HTTPException(status_code=404, detail="Task {task_id} not found")
     return task
+
